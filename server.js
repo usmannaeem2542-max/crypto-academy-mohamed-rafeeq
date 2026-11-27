@@ -34,6 +34,18 @@ function initializeDatabase() {
       passwordHash
     });
   }
+
+  // Seed a ready-to-use Demo Student account if not present
+  const demoStudentEmail = 'student@cryptoacademy.local';
+  if (!courseService.getUserByEmail(demoStudentEmail)) {
+    const studentHash = bcrypt.hashSync('Student@2026', 10);
+    courseService.createUser({
+      name: 'Demo Student',
+      email: demoStudentEmail,
+      passwordHash: studentHash,
+      role: 'student'
+    });
+  }
 }
 
 initializeDatabase();
