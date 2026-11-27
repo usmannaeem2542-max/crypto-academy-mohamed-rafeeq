@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<section class="py-5">
+  <div class="container py-3" style="max-width: 600px;">
+    <div class="hero-showcase-card p-4 p-md-5">
+      <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark fw-bold">STRIPE TEST MODE</span>
+          <span class="small text-secondary">Checkout Session</span>
+        </div>
+        <span class="small text-secondary"><code><%= sessionId.slice(0, 22) %>...</code></span>
+      </div>
+
+      <h1 class="h4 fw-bold text-white mb-1"><%= course.title %></h1>
+      <p class="text-secondary small mb-3">Crypto Academy by Mohamed Rafeeq · One-off Course Enrollment</p>
+
+      <div class="display-6 fw-bold text-warning mb-4">
+        AED <%= course.priceAed %>.00
+      </div>
+
+      <div class="p-3 rounded-3 bg-dark bg-opacity-75 border border-secondary border-opacity-25 mb-4 small">
+        <div class="fw-semibold text-light mb-2">
+          <i class="bi bi-credit-card me-1 text-warning"></i> Test Card Details (No Real Money Moves)
+        </div>
+        <div class="row g-2">
+          <div class="col-12">
+            <label class="form-label text-secondary small mb-1">Card Number</label>
+            <input type="text" class="form-control form-control-sm form-control-dark" value="4242 4242 4242 4242" readonly />
+          </div>
+          <div class="col-6">
+            <label class="form-label text-secondary small mb-1">Expiry</label>
+            <input type="text" class="form-control form-control-sm form-control-dark" value="12 / 30" readonly />
+          </div>
+          <div class="col-6">
+            <label class="form-label text-secondary small mb-1">CVC</label>
+            <input type="text" class="form-control form-control-sm form-control-dark" value="424" readonly />
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column gap-2">
+        <form action="/test-checkout/complete" method="POST" class="m-0">
+          <input type="hidden" name="session_id" value="<%= sessionId %>" />
+          <input type="hidden" name="action" value="pay" />
+          <button type="submit" class="btn btn-gold w-100 py-3">
+            <i class="bi bi-lock-fill me-1"></i> Pay AED <%= course.priceAed %> with Test Card (4242...)
+          </button>
+        </form>
+
+        <form action="/test-checkout/complete" method="POST" class="m-0">
+          <input type="hidden" name="session_id" value="<%= sessionId %>" />
+          <input type="hidden" name="action" value="cancel" />
+          <button type="submit" class="btn btn-outline-light w-100 py-2">
+            <i class="bi bi-arrow-left me-1"></i> Cancel &amp; Return (Keep Status as "Pending")
+          </button>
+        </form>
+      </div>
+
+      <p class="small text-secondary mt-3 mb-0 text-center">
+        Tip: Add a live/test <code>STRIPE_SECRET_KEY=sk_test_...</code> in <code>.env</code> to redirect to external <code>checkout.stripe.com</code>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

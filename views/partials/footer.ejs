@@ -1,0 +1,181 @@
+  </main>
+
+  <footer class="footer-academy">
+    <div class="container">
+      <div class="disclaimer-banner mb-4 d-flex align-items-start gap-3">
+        <i class="bi bi-exclamation-triangle-fill fs-5 text-warning flex-shrink-0 mt-1"></i>
+        <div>
+          <strong>Risk Disclaimer:</strong> Educational content only. Not financial advice. Crypto assets are volatile and you can lose money.
+        </div>
+      </div>
+
+      <div class="row gy-4 align-items-center justify-content-between pb-4 border-bottom border-warning border-opacity-25">
+        <div class="col-md-6">
+          <a class="brand-logo mb-2" href="/">
+            <img src="/images/fg-emblem.png" alt="FOREXGUARD Logo" class="brand-logo-img" />
+            <div>
+              <span class="fg-wordmark">
+                <span class="fg-white">FOREX</span><span class="fg-gold">GUARD</span>
+              </span>
+              <span class="brand-sub">TRADE SMART. PROTECT MORE. GROW FOREVER. · by Mohamed Rafeeq</span>
+            </div>
+          </a>
+          <p class="text-secondary small mb-0 mt-2">
+            The market doesn't reward shortcuts—it rewards experience. Structured blockchain and market education by Mohamed Rafeeq.
+          </p>
+        </div>
+
+        <div class="col-md-6 text-md-end">
+          <div class="d-flex flex-wrap gap-3 justify-content-md-end mb-2">
+            <a href="/courses" class="text-decoration-none text-light small">Courses</a>
+            <a href="/terms" class="text-decoration-none text-light small">Terms of Use</a>
+            <a href="/privacy" class="text-decoration-none text-light small">Privacy Policy</a>
+            <a href="/refund-policy" class="text-decoration-none text-light small">Refund Policy</a>
+            <a href="/#contact" class="text-decoration-none text-light small">Support</a>
+          </div>
+          <p class="text-secondary small mb-0">
+            WhatsApp: <a href="https://wa.me/971586587951" class="text-warning text-decoration-none">+971 58 658 7951</a> ·
+            Telegram: <a href="https://t.me/forexguardfx" target="_blank" rel="noopener" class="text-warning text-decoration-none">t.me/forexguardfx</a> ·
+            Email: <a href="mailto:support@cryptoacademy.com" class="text-warning text-decoration-none">support@cryptoacademy.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-secondary">
+        <div>
+          Crypto Academy (FOREXGUARD) · built at London International · <a href="https://lisrc.ae" target="_blank" rel="noopener" class="text-warning text-decoration-none">lisrc.ae</a> · by <strong class="text-light">Mohamed Rafeeq</strong>
+        </div>
+        <div class="mt-2 mt-sm-0">
+          &copy; <%= new Date().getFullYear() %> FOREXGUARD · Crypto Academy. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant: Ask Academy (Class 4 · P2) -->
+  <button
+    type="button"
+    class="ask-academy-fab"
+    id="askAcademyToggle"
+    aria-label="Open Ask Academy assistant"
+  >
+    <img src="/images/fg-emblem.png" alt="FG" style="width: 24px; height: 24px; border-radius: 50%;" />
+    <span>Ask Academy</span>
+  </button>
+
+  <div class="ask-academy-panel" id="askAcademyPanel" role="dialog" aria-label="Ask Academy Assistant">
+    <div class="ask-academy-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="/images/fg-emblem.png" alt="FG" style="width: 28px; height: 28px; border-radius: 50%;" />
+        <div>
+          <div class="fw-bold small text-white">Ask Academy · FOREXGUARD</div>
+          <div class="text-secondary" style="font-size: 0.72rem;">Mohamed Rafeeq's Course Assistant</div>
+        </div>
+      </div>
+      <button type="button" class="btn-close btn-close-white btn-sm" id="askAcademyClose" aria-label="Close"></button>
+    </div>
+
+    <div class="ask-academy-messages" id="askAcademyMessages">
+      <div class="chat-bubble assistant">Hello! I'm Ask Academy, Mohamed Rafeeq's FOREXGUARD course assistant. Ask me about our courses, prices, Stripe checkout, or our refund policy!
+
+— Crypto Academy, powered by London International · lisrc.ae</div>
+      <div class="d-flex flex-wrap gap-1 mt-1">
+        <button type="button" class="btn btn-xs btn-outline-warning py-1 px-2 small ask-quick-chip" style="font-size: 0.74rem;" data-prompt="What courses do you offer and what are the prices?">
+          Courses &amp; Prices
+        </button>
+        <button type="button" class="btn btn-xs btn-outline-warning py-1 px-2 small ask-quick-chip" style="font-size: 0.74rem;" data-prompt="What is the refund policy?">
+          Refund Policy
+        </button>
+        <button type="button" class="btn btn-xs btn-outline-warning py-1 px-2 small ask-quick-chip" style="font-size: 0.74rem;" data-prompt="Which coin will go up next week?">
+          Guardrail Test
+        </button>
+      </div>
+    </div>
+
+    <form class="ask-academy-footer d-flex gap-2" id="askAcademyForm">
+      <input
+        type="text"
+        class="form-control form-control-sm form-control-dark"
+        id="askAcademyInput"
+        placeholder="Ask about courses, payments, refunds..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn btn-gold btn-sm px-3" id="askAcademySend">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('askAcademyToggle');
+      const closeBtn = document.getElementById('askAcademyClose');
+      const panel = document.getElementById('askAcademyPanel');
+      const form = document.getElementById('askAcademyForm');
+      const input = document.getElementById('askAcademyInput');
+      const messagesEl = document.getElementById('askAcademyMessages');
+      const chatHistory = [];
+
+      if (!toggleBtn || !panel) return;
+
+      toggleBtn.addEventListener('click', () => {
+        panel.classList.toggle('open');
+        if (panel.classList.contains('open')) {
+          input.focus();
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        panel.classList.remove('open');
+      });
+
+      function appendBubble(role, text) {
+        const div = document.createElement('div');
+        div.className = 'chat-bubble ' + role;
+        div.textContent = text;
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return div;
+      }
+
+      async function sendMessage(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        appendBubble('user', clean);
+        chatHistory.push({ role: 'user', content: clean });
+        input.value = '';
+
+        const loadingBubble = appendBubble('assistant', 'Thinking...');
+        try {
+          const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: clean, messages: chatHistory })
+          });
+          const data = await response.json();
+          const reply = data.reply || data.error || 'Unable to respond right now.';
+          loadingBubble.textContent = reply;
+          chatHistory.push({ role: 'assistant', content: reply });
+        } catch (err) {
+          loadingBubble.textContent =
+            'Connection error. Please contact support@cryptoacademy.com.\n\n— Crypto Academy, powered by London International · lisrc.ae';
+        }
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendMessage(input.value);
+      });
+
+      document.querySelectorAll('.ask-quick-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          sendMessage(chip.getAttribute('data-prompt'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<section class="py-5">
+  <div class="container py-5 text-center" style="max-width: 640px;">
+    <div class="glass-panel p-5">
+      <div class="display-3 fw-bold text-danger mb-2">403</div>
+      <h1 class="h3 fw-bold text-white mb-3">Access Restricted</h1>
+      <p class="text-secondary mb-4">
+        <%= typeof message !== 'undefined' ? message : 'You do not have permission to view this page.' %>
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <% if (!currentUser) { %>
+          <a href="/login?returnTo=/admin" class="btn btn-gold px-4 py-2">Admin Login</a>
+        <% } %>
+        <a href="/" class="btn btn-outline-light px-4 py-2">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

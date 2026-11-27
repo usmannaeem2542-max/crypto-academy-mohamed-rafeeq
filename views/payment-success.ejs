@@ -1,0 +1,83 @@
+<%- include('partials/header') %>
+
+<section class="py-5">
+  <div class="container py-4" style="max-width: 680px;">
+    <% if (paid) { %>
+      <!-- Payment Confirmed by Server with Stripe -->
+      <div class="hero-showcase-card p-4 p-md-5 text-center">
+        <div class="mx-auto mb-3 rounded-circle bg-success bg-opacity-25 border border-success d-inline-flex align-items-center justify-content-center text-success" style="width: 76px; height: 76px; font-size: 2.2rem;">
+          <i class="bi bi-check-lg"></i>
+        </div>
+
+        <span class="badge bg-success mb-2">Enrollment Status: Paid</span>
+        <h1 class="h2 fw-bold text-white mb-2">Payment successful, start learning</h1>
+        <p class="text-secondary mb-4">
+          Thank you! Our server confirmed your payment with Stripe for <strong class="text-white"><%= course.title %></strong> (AED <%= course.priceAed %>). A welcome receipt email has been sent to <strong class="text-warning"><%= currentUser.email %></strong>.
+        </p>
+
+        <div class="p-3 rounded-3 bg-dark bg-opacity-75 border border-secondary border-opacity-25 text-start mb-4 small">
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-secondary">Student:</span>
+            <span class="text-white fw-semibold"><%= currentUser.name %></span>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-secondary">Course Unlocked:</span>
+            <span class="text-warning fw-semibold"><%= course.title %></span>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-secondary">Amount Paid:</span>
+            <span class="text-white fw-semibold">AED <%= course.priceAed %></span>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-secondary">Status:</span>
+            <span class="badge bg-success">Paid</span>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+          <% if (firstLesson) { %>
+            <a href="/lessons/<%= firstLesson.id %>" class="btn btn-gold btn-lg px-4 py-3">
+              <i class="bi bi-play-btn-fill me-2"></i>Watch Lesson 1 Now
+            </a>
+          <% } %>
+          <a href="/courses/<%= course.slug %>" class="btn btn-outline-gold btn-lg px-4 py-3">
+            Go to Course Page
+          </a>
+          <a href="/my-courses" class="btn btn-outline-light btn-lg px-4 py-3">
+            My Courses
+          </a>
+        </div>
+      </div>
+    <% } else { %>
+      <!-- Payment Not Completed -->
+      <div class="hero-showcase-card p-4 p-md-5 text-center">
+        <div class="mx-auto mb-3 rounded-circle bg-warning bg-opacity-25 border border-warning d-inline-flex align-items-center justify-content-center text-warning" style="width: 76px; height: 76px; font-size: 2.2rem;">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+
+        <span class="badge bg-warning text-dark mb-2">Enrollment Status: Pending</span>
+        <h1 class="h2 fw-bold text-white mb-2">Payment not completed</h1>
+        <p class="text-secondary mb-4">
+          <%= typeof errorMessage !== 'undefined' && errorMessage ? errorMessage : 'Stripe has not confirmed a completed payment for this session, so your enrollment remains "Pending" and course videos stay locked.' %>
+        </p>
+
+        <% if (course) { %>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <form action="/courses/<%= course.slug %>/buy" method="POST" class="m-0">
+              <button type="submit" class="btn btn-gold btn-lg px-4 py-3">
+                <i class="bi bi-arrow-repeat me-2"></i>Try again · AED <%= course.priceAed %>
+              </button>
+            </form>
+            <a href="/courses/<%= course.slug %>" class="btn btn-outline-light btn-lg px-4 py-3">
+              Back to Course
+            </a>
+          </div>
+        <% } else { %>
+          <a href="/courses" class="btn btn-gold px-4 py-2">Back to Courses</a>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,79 @@
+<%- include('partials/header') %>
+
+<section class="py-5">
+  <div class="container py-3" style="max-width: 520px;">
+    <div class="hero-showcase-card p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="brand-icon-box mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
+          <i class="bi bi-person-plus-fill"></i>
+        </div>
+        <h1 class="h3 fw-bold text-white mb-1">Create Student Account</h1>
+        <p class="text-secondary small mb-0">
+          Join Crypto Academy by Mohamed Rafeeq to enroll and unlock lessons.
+        </p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-danger py-2 small" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i> <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/register" method="POST" novalidate>
+        <input type="hidden" name="returnTo" value="<%= returnTo %>" />
+
+        <div class="mb-3">
+          <label for="name" class="form-label small fw-semibold text-light">Full Name</label>
+          <input
+            type="text"
+            class="form-control form-control-dark"
+            id="name"
+            name="name"
+            value="<%= formData.name %>"
+            placeholder="e.g. Ahmed Al Mansoori"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label small fw-semibold text-light">Email Address</label>
+          <input
+            type="email"
+            class="form-control form-control-dark"
+            id="email"
+            name="email"
+            value="<%= formData.email %>"
+            placeholder="student@example.com"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label small fw-semibold text-light">Password (minimum 8 characters)</label>
+          <input
+            type="password"
+            class="form-control form-control-dark"
+            id="password"
+            name="password"
+            minlength="8"
+            placeholder="At least 8 characters"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-gold w-100 py-3 mb-3">
+          Create Account <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </form>
+
+      <div class="text-center small text-secondary pt-3 border-top border-secondary border-opacity-25">
+        Already have an account?
+        <a href="/login?returnTo=<%= encodeURIComponent(returnTo) %>" class="text-warning fw-semibold text-decoration-none">
+          Log in here
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

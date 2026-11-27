@@ -1,0 +1,333 @@
+<%- include('partials/header') %>
+
+<section class="py-4 py-lg-5">
+  <div class="container">
+    <!-- Admin Header Bar (Class 4 · P1) -->
+    <div class="glass-panel p-4 mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <div>
+          <div class="small text-warning fw-semibold text-uppercase">
+            Crypto Academy Admin — London International · lisrc.ae
+          </div>
+          <h1 class="h3 fw-bold text-white mb-0 mt-1">
+            <i class="bi bi-speedometer2 text-warning me-2"></i>Course &amp; Student Management Dashboard
+          </h1>
+        </div>
+        <div class="text-md-end">
+          <span class="badge bg-warning text-dark px-3 py-2 fw-bold">by Mohamed Rafeeq</span>
+        </div>
+      </div>
+    </div>
+
+    <% if (flash) { %>
+      <div class="alert alert-success bg-dark border-success text-light py-2 mb-4">
+        <i class="bi bi-check-circle-fill text-success me-2"></i><%= flash %>
+      </div>
+    <% } %>
+
+    <% if (error) { %>
+      <div class="alert alert-danger bg-dark border-danger text-light py-2 mb-4">
+        <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i><%= error %>
+      </div>
+    <% } %>
+
+    <!-- Top KPI Cards: Paid Enrollments & Total Revenue in AED -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="hero-showcase-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small text-secondary text-uppercase fw-semibold">Paid Enrollments</div>
+              <div class="display-5 fw-bold text-white mt-1"><%= stats.paidCount %></div>
+            </div>
+            <div class="course-icon-wrap mb-0">
+              <i class="bi bi-patch-check-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="hero-showcase-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small text-secondary text-uppercase fw-semibold">Total Revenue</div>
+              <div class="display-5 fw-bold text-warning mt-1">AED <%= stats.totalRevenueAed %></div>
+            </div>
+            <div class="course-icon-wrap mb-0">
+              <i class="bi bi-cash-stack"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-lg-4">
+        <div class="hero-showcase-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small text-secondary text-uppercase fw-semibold">Active Courses</div>
+              <div class="display-5 fw-bold text-white mt-1"><%= courses.length %></div>
+            </div>
+            <div class="course-icon-wrap mb-0">
+              <i class="bi bi-collection-play-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <!-- Create Course Form -->
+      <div class="col-lg-6">
+        <div class="glass-panel p-4 h-100">
+          <h2 class="h5 fw-bold text-white mb-3">
+            <i class="bi bi-plus-circle-fill text-warning me-2"></i>1. Create a New Course
+          </h2>
+          <form action="/admin/courses" method="POST">
+            <div class="row g-3">
+              <div class="col-sm-7">
+                <label class="form-label small text-secondary">Course Title</label>
+                <input type="text" name="title" class="form-control form-control-sm form-control-dark" placeholder="e.g. On-Chain Analytics" required />
+              </div>
+              <div class="col-sm-5">
+                <label class="form-label small text-secondary">Slug (URL)</label>
+                <input type="text" name="slug" class="form-control form-control-sm form-control-dark" placeholder="on-chain-analytics" required />
+              </div>
+              <div class="col-sm-8">
+                <label class="form-label small text-secondary">Description</label>
+                <input type="text" name="description" class="form-control form-control-sm form-control-dark" placeholder="One-line course summary" required />
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label small text-secondary">Price (AED)</label>
+                <input type="number" name="priceAed" min="1" class="form-control form-control-sm form-control-dark" placeholder="249" required />
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-gold btn-sm px-4 py-2">
+                  <i class="bi bi-plus-lg me-1"></i>Create Course
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Upload Lesson & MP4 Video Form -->
+      <div class="col-lg-6">
+        <div class="glass-panel p-4 h-100">
+          <h2 class="h5 fw-bold text-white mb-3">
+            <i class="bi bi-cloud-arrow-up-fill text-warning me-2"></i>2. Add Lesson &amp; Upload MP4 Video
+          </h2>
+          <form action="/admin/lessons" method="POST" enctype="multipart/form-data">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label small text-secondary">Select Course</label>
+                <select name="courseId" class="form-select form-select-sm form-select-dark" required>
+                  <% courses.forEach((c) => { %>
+                    <option value="<%= c.id %>"><%= c.title %> (AED <%= c.priceAed %>)</option>
+                  <% }) %>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label small text-secondary">Lesson Title</label>
+                <input type="text" name="title" class="form-control form-control-sm form-control-dark" placeholder="e.g. Hardware Wallet Setup" required />
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label small text-secondary">Position</label>
+                <input type="number" name="position" min="1" value="1" class="form-control form-control-sm form-control-dark" required />
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label small text-secondary">Duration (mins)</label>
+                <input type="number" name="durationMinutes" min="1" value="15" class="form-control form-control-sm form-control-dark" required />
+              </div>
+              <div class="col-sm-4 d-flex align-items-end">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" name="isPreview" value="1" id="isPreviewCheck" />
+                  <label class="form-check-label small text-light" for="isPreviewCheck">
+                    Free Preview
+                  </label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-secondary">MP4 Video File (up to 500 MB · stored in private <code>uploads/videos/</code>)</label>
+                <input type="file" name="video" accept=".mp4,video/mp4" class="form-control form-control-sm form-control-dark" />
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-gold btn-sm px-4 py-2">
+                  <i class="bi bi-upload me-1"></i>Add Lesson &amp; Save Video
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manage Existing Courses & Reorder / Delete Lessons -->
+    <div class="glass-panel p-4 mb-5">
+      <h2 class="h5 fw-bold text-white mb-4">
+        <i class="bi bi-sliders text-warning me-2"></i>3. Edit Courses, Reorder &amp; Delete Lessons
+      </h2>
+
+      <div class="accordion" id="coursesAdminAccordion">
+        <% courses.forEach((course, idx) => { %>
+          <div class="accordion-item bg-dark border-secondary border-opacity-25 mb-3 rounded-3 overflow-hidden">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button <%= idx === 0 ? '' : 'collapsed' %> bg-dark text-white fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseCourse<%= course.id %>"
+              >
+                <span class="me-2 text-warning"><%= course.title %></span>
+                <span class="badge bg-secondary me-2">AED <%= course.priceAed %></span>
+                <span class="small text-secondary">(<%= course.lessons.length %> lessons · /courses/<%= course.slug %>)</span>
+              </button>
+            </h2>
+            <div
+              id="collapseCourse<%= course.id %>"
+              class="accordion-collapse collapse <%= idx === 0 ? 'show' : '' %>"
+              data-bs-parent="#coursesAdminAccordion"
+            >
+              <div class="accordion-body">
+                <!-- Inline Edit Course Form -->
+                <form action="/admin/courses/<%= course.id %>/edit" method="POST" class="p-3 rounded-3 mb-4" style="background: rgba(6, 10, 23, 0.65); border: 1px solid rgba(255,255,255,0.08);">
+                  <div class="small fw-semibold text-warning mb-2">Edit Course Details</div>
+                  <div class="row g-2 align-items-end">
+                    <div class="col-md-3">
+                      <label class="form-label small text-secondary mb-1">Title</label>
+                      <input type="text" name="title" value="<%= course.title %>" class="form-control form-control-sm form-control-dark" required />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label small text-secondary mb-1">Slug</label>
+                      <input type="text" name="slug" value="<%= course.slug %>" class="form-control form-control-sm form-control-dark" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small text-secondary mb-1">Description</label>
+                      <input type="text" name="description" value="<%= course.description %>" class="form-control form-control-sm form-control-dark" required />
+                    </div>
+                    <div class="col-md-1">
+                      <label class="form-label small text-secondary mb-1">AED</label>
+                      <input type="number" name="priceAed" value="<%= course.priceAed %>" class="form-control form-control-sm form-control-dark" required />
+                    </div>
+                    <div class="col-md-2">
+                      <button type="submit" class="btn btn-sm btn-outline-gold w-100">Save Course</button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Lessons Table -->
+                <div class="table-responsive">
+                  <table class="table table-dark table-hover align-middle small mb-0">
+                    <thead>
+                      <tr class="text-secondary">
+                        <th>Pos</th>
+                        <th>Lesson Title</th>
+                        <th>Duration</th>
+                        <th>Preview</th>
+                        <th>Video File</th>
+                        <th class="text-end">Actions (Reorder / Delete)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% course.lessons.forEach((lesson) => { %>
+                        <tr>
+                          <td><span class="badge bg-secondary">#<%= lesson.position %></span></td>
+                          <td class="fw-semibold">
+                            <a href="/lessons/<%= lesson.id %>" class="text-white text-decoration-none">
+                              <%= lesson.title %>
+                            </a>
+                          </td>
+                          <td><%= lesson.durationMinutes %>m</td>
+                          <td>
+                            <% if (Number(lesson.isPreview) === 1) { %>
+                              <span class="badge bg-warning text-dark">Preview</span>
+                            <% } else { %>
+                              <span class="text-secondary">Locked</span>
+                            <% } %>
+                          </td>
+                          <td><code class="text-info"><%= lesson.videoFile || 'sample-preview.mp4' %></code></td>
+                          <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                              <form action="/admin/lessons/<%= lesson.id %>/reorder" method="POST" class="m-0">
+                                <input type="hidden" name="direction" value="up" />
+                                <button type="submit" class="btn btn-sm btn-outline-light py-0 px-2" title="Move Up">
+                                  <i class="bi bi-arrow-up"></i>
+                                </button>
+                              </form>
+                              <form action="/admin/lessons/<%= lesson.id %>/reorder" method="POST" class="m-0">
+                                <input type="hidden" name="direction" value="down" />
+                                <button type="submit" class="btn btn-sm btn-outline-light py-0 px-2" title="Move Down">
+                                  <i class="bi bi-arrow-down"></i>
+                                </button>
+                              </form>
+                              <form action="/admin/lessons/<%= lesson.id %>/delete" method="POST" class="m-0" onsubmit="return confirm('Delete this lesson?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" title="Delete Lesson">
+                                  <i class="bi bi-trash"></i>
+                                </button>
+                              </form>
+                            </div>
+                          </td>
+                        </tr>
+                      <% }) %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Students & Enrollments Table (Class 4 · P1) -->
+    <div class="glass-panel p-4">
+      <h2 class="h5 fw-bold text-white mb-3">
+        <i class="bi bi-people-fill text-warning me-2"></i>4. Students &amp; Course Enrollments
+      </h2>
+
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle small mb-0">
+          <thead>
+            <tr class="text-secondary">
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Enrollment Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (studentsEnrollments.length === 0) { %>
+              <tr>
+                <td colspan="5" class="text-center text-secondary py-4">
+                  No students registered yet.
+                </td>
+              </tr>
+            <% } else { %>
+              <% studentsEnrollments.forEach((row) => { %>
+                <tr>
+                  <td class="fw-semibold text-white"><%= row.studentName %></td>
+                  <td class="text-light"><%= row.studentEmail %></td>
+                  <td><%= row.courseTitle || '— (Not enrolled yet)' %></td>
+                  <td>
+                    <% if (row.enrollmentStatus === 'Paid') { %>
+                      <span class="badge bg-success">Paid</span>
+                    <% } else if (row.enrollmentStatus === 'Pending') { %>
+                      <span class="badge bg-warning text-dark">Pending</span>
+                    <% } else { %>
+                      <span class="badge bg-secondary">Registered</span>
+                    <% } %>
+                  </td>
+                  <td class="text-secondary"><%= row.enrolledAt || row.userCreatedAt %></td>
+                </tr>
+              <% }) %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+

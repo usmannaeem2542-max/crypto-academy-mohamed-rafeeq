@@ -1,0 +1,184 @@
+<%- include('partials/header') %>
+
+<section class="py-5">
+  <div class="container py-2">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="/" class="text-warning text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a href="/courses" class="text-warning text-decoration-none">Courses</a></li>
+        <li class="breadcrumb-item active text-secondary" aria-current="page"><%= course.title %></li>
+      </ol>
+    </nav>
+
+    <% if (canceled) { %>
+      <div class="alert alert-warning border-warning bg-dark text-light d-flex align-items-center gap-3 mb-4" role="alert">
+        <i class="bi bi-exclamation-circle-fill text-warning fs-4"></i>
+        <div>
+          <strong>Payment not completed.</strong> Your enrollment remains <code>Pending</code> and locked until Stripe confirms payment. You can try again anytime below.
+        </div>
+      </div>
+    <% } %>
+
+    <div class="row g-4 align-items-start">
+      <!-- Left Column: Course Overview & Lesson Curriculum -->
+      <div class="col-lg-8">
+        <div class="glass-panel p-4 p-md-5 mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge bg-warning text-dark fw-bold">Course Track</span>
+            <span class="badge bg-dark border border-secondary text-secondary">
+              <i class="bi bi-collection-play me-1 text-warning"></i><%= lessons.length %> Video Lessons
+            </span>
+            <span class="badge bg-dark border border-secondary text-secondary">
+              <i class="bi bi-clock me-1 text-warning"></i><%= course.totalMinutes %> mins
+            </span>
+          </div>
+
+          <h1 class="fw-bold display-6 text-white mb-3"><%= course.title %></h1>
+          <p class="lead text-secondary mb-4"><%= course.description %></p>
+
+          <div class="d-flex align-items-center gap-3 pt-3 border-top border-secondary border-opacity-25">
+            <div class="brand-icon-box rounded-circle">
+              <span class="fw-bold">MR</span>
+            </div>
+            <div>
+              <div class="fw-bold text-white">Instructor: Mohamed Rafeeq</div>
+              <div class="small text-secondary">Crypto Academy · Educational Content Only</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Curriculum List -->
+        <div class="glass-panel p-4 p-md-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h4 fw-bold text-white mb-0">
+              <i class="bi bi-list-check text-warning me-2"></i>Course Lessons
+            </h2>
+            <span class="small text-secondary">
+              <% if (isPaid) { %>
+                <span class="text-success fw-semibold"><i class="bi bi-unlock-fill me-1"></i>All Lessons Unlocked</span>
+              <% } else { %>
+                <i class="bi bi-lock-fill text-warning me-1"></i>Unlock all with one-off purchase
+              <% } %>
+            </span>
+          </div>
+
+          <% if (lessons.length === 0) { %>
+            <p class="text-secondary mb-0">No lessons added yet.</p>
+          <% } else { %>
+            <% lessons.forEach((lesson, index) => { 
+                 const canOpenLesson = isPaid || Number(lesson.isPreview) === 1;
+            %>
+              <div class="lesson-item d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <% if (canOpenLesson) { %>
+                    <span class="badge rounded-circle bg-success p-2 d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                      <i class="bi bi-play-fill fs-6"></i>
+                    </span>
+                  <% } else { %>
+                    <span class="badge rounded-circle bg-dark border border-secondary p-2 d-inline-flex align-items-center justify-content-center text-secondary" style="width: 36px; height: 36px;" title="Locked lesson">
+                      <i class="bi bi-lock-fill"></i>
+                    </span>
+                  <% } %>
+
+                  <div>
+                    <div class="fw-semibold text-white">
+                      <a href="/lessons/<%= lesson.id %>" class="text-white text-decoration-none">
+                        <%= lesson.title %>
+                      </a>
+                    </div>
+                    <div class="small text-secondary d-flex align-items-center gap-2 mt-1">
+                      <span><i class="bi bi-clock me-1"></i><%= lesson.durationMinutes %> mins</span>
+                      <% if (Number(lesson.isPreview) === 1) { %>
+                        <span class="badge bg-warning text-dark">Free Preview</span>
+                      <% } else if (!isPaid) { %>
+                        <span class="text-secondary"><i class="bi bi-lock-fill me-1"></i>Locked</span>
+                      <% } %>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <% if (canOpenLesson) { %>
+                    <a href="/lessons/<%= lesson.id %>" class="btn btn-sm btn-outline-gold px-3">
+                      <i class="bi bi-play-circle me-1"></i><%= Number(lesson.isPreview) === 1 && !isPaid ? 'Watch Preview' : 'Watch Lesson' %>
+                    </a>
+                  <% } else { %>
+                    <a href="/lessons/<%= lesson.id %>" class="btn btn-sm btn-outline-secondary px-3">
+                      <i class="bi bi-lock-fill me-1"></i>Locked
+                    </a>
+                  <% } %>
+                </div>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Right Column: Sticky Purchase / Enrollment Card -->
+      <div class="col-lg-4">
+        <div class="hero-showcase-card sticky-lg-top" style="top: 96px;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-secondary small">One-off Enrollment</span>
+            <% if (isPaid) { %>
+              <span class="badge bg-success px-3 py-2"><i class="bi bi-check-circle-fill me-1"></i>Paid &amp; Unlocked</span>
+            <% } else if (enrollment && enrollment.status === 'Pending') { %>
+              <span class="badge bg-warning text-dark px-3 py-2"><i class="bi bi-hourglass-split me-1"></i>Status: Pending</span>
+            <% } else { %>
+              <span class="badge bg-dark border border-secondary text-light">Instant Access</span>
+            <% } %>
+          </div>
+
+          <div class="display-5 fw-bold text-warning mb-3">
+            AED <%= course.priceAed %>
+          </div>
+
+          <% if (isPaid) { %>
+            <p class="text-light small mb-4">
+              You have full access to <strong><%= course.title %></strong>. Start watching any lesson right away!
+            </p>
+            <% if (lessons.length > 0) { %>
+              <a href="/lessons/<%= lessons[0].id %>" class="btn btn-gold w-100 py-3 mb-3">
+                <i class="bi bi-play-btn-fill me-2"></i>Start Learning Now
+              </a>
+            <% } %>
+          <% } else { %>
+            <p class="text-secondary small mb-4">
+              Pay once securely via Stripe test checkout. Videos unlock automatically as soon as the server confirms your <code>Paid</code> status.
+            </p>
+
+            <% if (currentUser) { %>
+              <form action="/courses/<%= course.slug %>/buy" method="POST">
+                <button type="submit" class="btn btn-gold w-100 py-3 mb-3 fs-6">
+                  <i class="bi bi-credit-card-2-front-fill me-2"></i>Buy course · AED <%= course.priceAed %>
+                </button>
+              </form>
+            <% } else { %>
+              <a href="/login?returnTo=<%= encodeURIComponent('/courses/' + course.slug) %>" class="btn btn-gold w-100 py-3 mb-3 fs-6">
+                <i class="bi bi-lock-fill me-2"></i>Buy course · AED <%= course.priceAed %>
+              </a>
+              <div class="text-center small text-secondary mb-3">
+                You'll sign in first and return directly to this course.
+              </div>
+            <% } %>
+
+            <% const previewLesson = lessons.find(l => Number(l.isPreview) === 1); %>
+            <% if (previewLesson) { %>
+              <a href="/lessons/<%= previewLesson.id %>" class="btn btn-outline-gold w-100 py-2 mb-3">
+                <i class="bi bi-play-circle me-1"></i>Watch Lesson 1 Free Preview
+              </a>
+            <% } %>
+          <% } %>
+
+          <ul class="list-unstyled small text-secondary mb-0 pt-3 border-top border-secondary border-opacity-25 d-flex flex-column gap-2">
+            <li><i class="bi bi-check2-circle text-warning me-2"></i><%= lessons.length %> step-by-step HD lessons</li>
+            <li><i class="bi bi-check2-circle text-warning me-2"></i>Lifetime access in My Courses</li>
+            <li><i class="bi bi-check2-circle text-warning me-2"></i>7-day refund if &lt; 20% watched</li>
+            <li><i class="bi bi-shield-lock text-warning me-2"></i>Educational content only · Not financial advice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
